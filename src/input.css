@@ -1,0 +1,81 @@
+/* Ativa o Tailwind */
+@import "tailwindcss";
+
+/* Cores do projeto (viram bg-navy, text-electric, etc.) */
+@theme {
+  --color-navy: #0b1f3a;
+  --color-electric: #ff6a00;
+  --color-electric-soft: #fff0e5;
+  --color-borda: #dfe3ec;
+  --color-fundo: #f5f7fb;
+}
+
+/* Classes próprias, para não repetir código */
+@layer components {
+
+  /* Fundo do menu lateral: azul-marinho com degradê */
+  .menu-lateral {
+    background: linear-gradient(180deg, #0b1f3a 55%, #4a3032 100%);
+  }
+
+  /* Item do menu, com bolinha à esquerda (menor no celular, para caberem os 4 itens) */
+  .item-menu {
+    @apply flex shrink-0 items-center gap-2 rounded-lg px-2.5 py-2.5 text-sm font-semibold text-white/80 hover:bg-white/10 hover:text-white lg:gap-3 lg:px-3;
+  }
+  .item-menu::before {
+    content: "";
+    width: 0.625rem;
+    height: 0.625rem;
+    border-radius: 9999px;
+    background: #fff;
+  }
+
+  /* Item da página atual: bolinha laranja */
+  .item-menu-ativo {
+    @apply bg-white/10 text-white;
+  }
+  .item-menu-ativo::before {
+    background: var(--color-electric);
+  }
+
+  /* Cartão branco com borda */
+  .cartao {
+    @apply rounded-2xl border border-borda bg-white p-5 md:p-6;
+  }
+
+  /* Texto acima dos campos */
+  .rotulo {
+    @apply mb-1.5 block text-sm font-semibold text-navy;
+  }
+
+  /* Campos de texto e data; a borda fica laranja ao clicar */
+  .campo {
+    @apply w-full rounded-lg border border-borda bg-white px-4 py-3 text-base text-navy outline-none transition focus:border-electric focus:bg-fundo focus:ring-2 focus:ring-electric/30;
+  }
+
+  /* Texto de ajuda abaixo dos campos */
+  .ajuda {
+    @apply mt-2 text-sm text-slate-500;
+  }
+
+  /* Selo "Sugerida automaticamente" */
+  .selo {
+    @apply rounded-full bg-electric-soft px-3 py-1 text-xs font-bold text-orange-800;
+  }
+
+  /* Botão de categoria (é um radio escondido + este texto) */
+  .chip {
+    @apply inline-block cursor-pointer rounded-full border border-borda bg-white px-4 py-2 text-sm font-semibold text-navy transition hover:border-slate-400;
+  }
+  /* Categoria escolhida: borda e fundo laranja */
+  input:checked + .chip {
+    border-color: var(--color-electric);
+    background: var(--color-electric-soft);
+    font-weight: 700;
+  }
+  /* Destaque ao navegar pelo teclado */
+  input:focus-visible + .chip {
+    outline: 2px solid var(--color-electric);
+    outline-offset: 2px;
+  }
+}
